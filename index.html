@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calculate exactly what you'll pay in miles and cash to bring a lap infant on any Star Alliance, oneworld, or SkyTeam airline. Award and cash ticket pricing for all 59 alliance airlines.">
+  <title>Lap Infant Fee Calculator — Monkey Miles</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://monkeymiles.boardingarea.com/wp-content/uploads/2023/02/miles-head-transparent.png" type="image/png">
+
+  <!-- Open Graph (looks good when shared on social) -->
+  <meta property="og:title" content="Lap Infant Fee Calculator — Monkey Miles">
+  <meta property="og:description" content="Find out exactly what you'll pay in miles and cash to fly with a lap infant on any alliance airline.">
+  <meta property="og:url" content="https://monkeymiles.github.io/infant-calculator/">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* Page-level reset — the tool itself is scoped to #mm-calc */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100vh; background: #F9F9F9; }
+
+/* scoped to #mm-calc to avoid theme collisions */
+#mm-calc *,#mm-calc *::before,#mm-calc *::after{box-sizing:border-box;margin:0;padding:0;}
+#mm-calc{
+  --mm-red:#C8102E;--mm-black:#111;--mm-charcoal:#2B2B2B;--mm-mid:#555;--mm-silver:#8A8A8A;
+  --mm-border:#E0E0E0;--mm-bg:#F9F9F9;--mm-white:#fff;
+  --mm-green-bg:#E8F5E9;--mm-green:#2E7D32;
+  --mm-purple-bg:#EDE7F6;--mm-purple:#5E35B1;
+  --mm-navy:#1F3864;--mm-r:6px;
+  --mm-s1:0 1px 3px rgba(0,0,0,.08);--mm-s2:0 4px 16px rgba(0,0,0,.10);
+  font-family:'Barlow',sans-serif;background:var(--mm-bg);color:var(--mm-charcoal);
+  line-height:1.5;width:100%;
+}
+
+/* HERO */
+#mm-calc .mm-hero{background:var(--mm-black);position:relative;overflow:hidden;padding:48px 24px 40px;text-align:center;}
+#mm-calc .mm-hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent,transparent 18px,rgba(200,16,46,.06) 18px,rgba(200,16,46,.06) 19px);}
+#mm-calc .mm-hero-inner{position:relative;max-width:680px;margin:0 auto;}
+#mm-calc .mm-badge{display:inline-flex;align-items:center;gap:6px;background:var(--mm-red);color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:4px 12px;border-radius:2px;margin-bottom:20px;}
+#mm-calc .mm-hero h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(30px,6vw,52px);color:#fff;line-height:1;text-transform:uppercase;margin-bottom:14px;}
+#mm-calc .mm-hero h1 span{color:var(--mm-red);}
+#mm-calc .mm-hero p{color:rgba(255,255,255,.65);font-size:15px;max-width:500px;margin:0 auto;}
+
+/* WRAP */
+#mm-calc .mm-wrap{max-width:900px;margin:0 auto;padding:32px 20px 72px;}
+
+/* SECTION LABEL */
+#mm-calc .mm-slabel{display:flex;align-items:center;gap:10px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mm-red);margin-bottom:12px;margin-top:32px;}
+#mm-calc .mm-slabel::after{content:'';flex:1;height:1px;background:var(--mm-border);}
+#mm-calc .mm-slabel:first-child{margin-top:0;}
+
+/* CARD */
+#mm-calc .mm-card{background:var(--mm-white);border-radius:var(--mm-r);border:1px solid var(--mm-border);box-shadow:var(--mm-s1);padding:24px;margin-bottom:16px;}
+
+/* FIELD GRID */
+#mm-calc .mm-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;}
+@media(max-width:520px){#mm-calc .mm-grid{grid-template-columns:1fr;}}
+#mm-calc .mm-full{grid-column:1/-1;}
+#mm-calc .mm-field label{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:.10em;text-transform:uppercase;color:var(--mm-mid);margin-bottom:5px;}
+#mm-calc .mm-field select,#mm-calc .mm-field input[type="number"],#mm-calc .mm-field input[type="text"]{width:100%;height:44px;border:1.5px solid var(--mm-border);border-radius:var(--mm-r);padding:0 12px;font-family:'Barlow',sans-serif;font-size:15px;font-weight:500;color:var(--mm-black);background:var(--mm-white);transition:border-color .18s,box-shadow .18s;appearance:none;-webkit-appearance:none;outline:none;}
+#mm-calc .mm-field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;cursor:pointer;}
+#mm-calc .mm-field select:focus,#mm-calc .mm-field input:focus{border-color:var(--mm-red);box-shadow:0 0 0 3px rgba(200,16,46,.10);}
+#mm-calc .mm-field input[type="number"]::-webkit-inner-spin-button{opacity:0;}
+#mm-calc .mm-hint{font-size:11px;color:var(--mm-silver);margin-top:4px;line-height:1.35;}
+
+/* TOGGLES */
+#mm-calc .mm-toggle{display:flex;border:1.5px solid var(--mm-border);border-radius:var(--mm-r);overflow:hidden;}
+#mm-calc .mm-toggle button{flex:1;height:44px;border:none;background:var(--mm-white);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mm-mid);cursor:pointer;transition:background .15s,color .15s;}
+#mm-calc .mm-toggle button.mm-active{background:var(--mm-red);color:#fff;}
+#mm-calc .mm-toggle button:first-child{border-right:1px solid var(--mm-border);}
+
+/* POLICY BANNERS */
+#mm-calc .mm-policy{border-radius:var(--mm-r);padding:16px 18px;display:none;}
+#mm-calc .mm-policy.mm-visible{display:block;}
+#mm-calc .mm-policy.mm-award-p{background:var(--mm-purple-bg);border-left:4px solid var(--mm-purple);}
+#mm-calc .mm-policy.mm-cash-p{background:var(--mm-green-bg);border-left:4px solid var(--mm-green);}
+#mm-calc .mm-plabel{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px;}
+#mm-calc .mm-award-p .mm-plabel{color:var(--mm-purple);}
+#mm-calc .mm-cash-p .mm-plabel{color:var(--mm-green);}
+#mm-calc .mm-policy p{font-size:13.5px;line-height:1.5;color:var(--mm-charcoal);}
+
+/* CONDITIONAL */
+#mm-calc .mm-hide{display:none;}
+#mm-calc .mm-show{display:block;}
+
+/* SURCHARGE */
+#mm-calc .mm-srchg{background:#FFF8E1;border:1.5px solid #FFD54F;border-radius:var(--mm-r);padding:14px 16px;margin-top:14px;display:none;}
+#mm-calc .mm-srchg.mm-show{display:block;}
+#mm-calc .mm-srchg-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7B5800;margin-bottom:8px;}
+
+/* RESULTS */
+#mm-calc .mm-results{background:var(--mm-white);border-radius:var(--mm-r);border:2px solid var(--mm-navy);box-shadow:var(--mm-s2);overflow:hidden;animation:mmFadeUp .3s ease both;}
+@keyframes mmFadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+#mm-calc .mm-rhead{background:var(--mm-black);padding:14px 22px;display:flex;align-items:center;gap:10px;}
+#mm-calc .mm-rhead span{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#fff;}
+#mm-calc .mm-dot{width:8px;height:8px;border-radius:50%;background:var(--mm-red);flex-shrink:0;}
+#mm-calc .mm-rows{padding:4px 0;}
+#mm-calc .mm-row{display:flex;justify-content:space-between;align-items:center;padding:12px 22px;border-bottom:1px solid var(--mm-border);gap:16px;}
+#mm-calc .mm-row:last-child{border-bottom:none;}
+#mm-calc .mm-rl{font-size:14px;color:var(--mm-mid);font-weight:500;}
+#mm-calc .mm-rv{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;color:var(--mm-black);white-space:nowrap;text-align:right;}
+#mm-calc .mm-row.mm-sub{background:#FAFAFA;}
+#mm-calc .mm-row.mm-sub .mm-rl{font-weight:600;color:var(--mm-charcoal);}
+#mm-calc .mm-grand{background:var(--mm-red);padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;}
+#mm-calc .mm-gtl{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.85);}
+#mm-calc .mm-gts{font-size:12px;color:rgba(255,255,255,.6);margin-top:2px;}
+#mm-calc .mm-gtv{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:30px;color:#fff;white-space:nowrap;}
+#mm-calc .mm-atots{display:grid;grid-template-columns:1fr 1fr;}
+@media(max-width:420px){#mm-calc .mm-atots{grid-template-columns:1fr;}}
+#mm-calc .mm-atb{padding:18px 22px;text-align:center;}
+#mm-calc .mm-atb:first-child{background:var(--mm-navy);border-right:1px solid rgba(255,255,255,.15);}
+#mm-calc .mm-atb:last-child{background:var(--mm-red);}
+#mm-calc .mm-atbl{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:4px;}
+#mm-calc .mm-atbv{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:26px;color:#fff;line-height:1;}
+#mm-calc .mm-atbu{font-family:'Barlow Condensed',sans-serif;font-size:11px;color:rgba(255,255,255,.55);margin-top:2px;}
+
+/* WARNING */
+#mm-calc .mm-warn{background:#FFF3CD;border-left:3px solid #F9A825;border-radius:0 4px 4px 0;padding:10px 14px;font-size:13px;color:#5D4037;margin-top:10px;line-height:1.5;display:none;}
+#mm-calc .mm-warn strong{color:#7B3F00;}
+#mm-calc .mm-disc{font-size:12px;color:var(--mm-silver);text-align:center;margin-top:24px;line-height:1.6;}
+#mm-calc .mm-disc a{color:var(--mm-red);text-decoration:none;}
+
+/* REFERENCE TABLE */
+#mm-calc .mm-ref-head{background:var(--mm-navy);border-radius:var(--mm-r) var(--mm-r) 0 0;padding:20px 24px;}
+#mm-calc .mm-ref-head h2{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:22px;text-transform:uppercase;letter-spacing:.04em;color:#fff;margin-bottom:4px;}
+#mm-calc .mm-ref-head p{font-size:13px;color:rgba(255,255,255,.60);}
+#mm-calc .mm-ref-ctrl{background:#F3F4F6;border:1px solid var(--mm-border);border-top:none;padding:13px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+#mm-calc .mm-rsearch{flex:1;min-width:160px;height:38px;border:1.5px solid var(--mm-border);border-radius:var(--mm-r);padding:0 12px;font-family:'Barlow',sans-serif;font-size:14px;background:var(--mm-white);color:var(--mm-black);outline:none;}
+#mm-calc .mm-rsearch:focus{border-color:var(--mm-red);}
+#mm-calc .mm-chips{display:flex;gap:6px;flex-wrap:wrap;}
+#mm-calc .mm-chip{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:3px;cursor:pointer;border:1.5px solid var(--mm-border);background:var(--mm-white);color:var(--mm-mid);transition:all .15s;white-space:nowrap;}
+#mm-calc .mm-chip.mm-active{color:#fff;border-color:transparent;}
+#mm-calc .mm-chip[data-a="All"].mm-active{background:var(--mm-charcoal);}
+#mm-calc .mm-chip[data-a="Star Alliance"].mm-active{background:#1F5C99;}
+#mm-calc .mm-chip[data-a="oneworld"].mm-active{background:#92400E;}
+#mm-calc .mm-chip[data-a="SkyTeam"].mm-active{background:#166534;}
+#mm-calc .mm-rcount{margin-left:auto;font-size:12px;color:var(--mm-silver);font-family:'Barlow Condensed',sans-serif;white-space:nowrap;}
+#mm-calc .mm-ref-wrap{border:1px solid var(--mm-border);border-top:none;border-radius:0 0 var(--mm-r) var(--mm-r);overflow:hidden;box-shadow:var(--mm-s1);}
+#mm-calc .mm-tscroll{overflow-x:auto;}
+#mm-calc table.mm-t{width:100%;border-collapse:collapse;font-size:13px;min-width:720px;}
+#mm-calc table.mm-t thead tr{background:var(--mm-black);}
+#mm-calc table.mm-t thead th{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.70);padding:11px 13px;text-align:left;white-space:nowrap;cursor:pointer;user-select:none;border-right:1px solid rgba(255,255,255,.08);}
+#mm-calc table.mm-t thead th:last-child{border-right:none;}
+#mm-calc table.mm-t thead th:hover{color:#fff;}
+#mm-calc table.mm-t thead th .mm-si{font-size:9px;margin-left:4px;opacity:.5;}
+#mm-calc table.mm-t thead th.mm-sorted{color:#fff;}
+#mm-calc table.mm-t thead th.mm-sorted .mm-si{opacity:1;color:var(--mm-red);}
+#mm-calc table.mm-t tbody tr{border-bottom:1px solid var(--mm-border);transition:background .12s;}
+#mm-calc table.mm-t tbody tr:last-child{border-bottom:none;}
+#mm-calc table.mm-t tbody tr:hover{background:#F7F8FF;}
+#mm-calc table.mm-t tbody td{padding:11px 13px;vertical-align:top;line-height:1.4;}
+#mm-calc .mm-ab{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:9px;letter-spacing:.09em;text-transform:uppercase;padding:2px 7px;border-radius:3px;white-space:nowrap;}
+#mm-calc .mm-ab.star{background:#DBEAFE;color:#1F5C99;}
+#mm-calc .mm-ab.one{background:#FEF3C7;color:#92400E;}
+#mm-calc .mm-ab.sky{background:#DCFCE7;color:#166534;}
+#mm-calc .mm-ffree{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;color:var(--mm-green);background:var(--mm-green-bg);padding:2px 8px;border-radius:3px;}
+#mm-calc .mm-at{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:10px;letter-spacing:.07em;text-transform:uppercase;padding:2px 7px;border-radius:3px;margin-bottom:4px;white-space:nowrap;}
+#mm-calc .mm-at.miles{background:var(--mm-purple-bg);color:var(--mm-purple);}
+#mm-calc .mm-at.cash{background:#FEF9C3;color:#713F12;}
+#mm-calc .mm-at.flat{background:#ECFDF5;color:#065F46;}
+#mm-calc .mm-at.free{background:var(--mm-green-bg);color:var(--mm-green);}
+#mm-calc .mm-at.mixed{background:#F0F4FF;color:var(--mm-navy);}
+#mm-calc .mm-adesc{font-size:12px;color:var(--mm-mid);margin-top:3px;line-height:1.4;}
+#mm-calc .mm-ncell{font-size:12px;color:var(--mm-mid);line-height:1.45;max-width:240px;}
+#mm-calc .mm-wt{color:#C55A00;font-weight:600;}
+#mm-calc .mm-noresults{text-align:center;padding:40px;font-family:'Barlow Condensed',sans-serif;font-size:16px;color:var(--mm-silver);background:var(--mm-white);display:none;}
+
+    /* Back-link bar */
+    .mm-topbar {
+      background: #111;
+      padding: 10px 20px;
+      text-align: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+    }
+    .mm-topbar a {
+      color: rgba(255,255,255,.60);
+      text-decoration: none;
+      transition: color .15s;
+    }
+    .mm-topbar a:hover { color: #fff; }
+    .mm-topbar a span { color: #C8102E; }
+  </style>
+</head>
+<body>
+
+  <!-- Back to Monkey Miles -->
+  <div class="mm-topbar">
+    <a href="https://monkeymiles.boardingarea.com" target="_blank">
+      ← Back to <span>Monkey Miles</span>
+    </a>
+  </div>
+
+<div id="mm-calc">
+
+  <!-- HERO -->
+  <div class="mm-hero">
+    <div class="mm-hero-inner">
+      <div class="mm-badge">✈ Monkey Miles Tool</div>
+      <h1>Lap Infant<br><span>Fee Calculator</span></h1>
+      <p>Find out exactly what you'll pay — in miles <em>and</em> cash — to bring your baby along on any alliance airline. Full reference table below.</p>
+    </div>
+  </div>
+
+  <div class="mm-wrap">
+
+    <div class="mm-slabel">Step 1 — Your Airline &amp; Trip</div>
+    <div class="mm-card">
+      <div class="mm-grid">
+
+        <div class="mm-field mm-full">
+          <label>Airline</label>
+          <select id="mm-airline"><option value="">— Select an airline —</option></select>
+          <div class="mm-hint">All 59 Star Alliance, oneworld &amp; SkyTeam airlines — A to Z</div>
+        </div>
+
+        <div class="mm-field mm-full">
+          <label>Ticket Type</label>
+          <div class="mm-toggle">
+            <button id="mm-btn-cash" class="mm-active">💳 Cash Ticket</button>
+            <button id="mm-btn-award">🏆 Award Ticket</button>
+          </div>
+        </div>
+
+        <div class="mm-field">
+          <label>Route</label>
+          <select id="mm-route">
+            <option value="international">International</option>
+            <option value="domestic">Domestic</option>
+          </select>
+        </div>
+
+        <div class="mm-field">
+          <label>Cabin Class</label>
+          <select id="mm-cabin">
+            <option value="economy">Economy</option>
+            <option value="premium">Premium Economy</option>
+            <option value="business">Business Class</option>
+            <option value="first">First Class</option>
+          </select>
+        </div>
+
+        <div class="mm-field">
+          <label>Number of Adults</label>
+          <input type="number" id="mm-adults" value="1" min="1" max="9">
+        </div>
+
+        <div class="mm-field">
+          <label>Lap Infants</label>
+          <input type="number" id="mm-infants" value="1" min="1" max="9">
+          <div class="mm-hint">Max 1 per adult</div>
+        </div>
+
+        <div class="mm-field mm-full">
+          <label>Trip Type</label>
+          <div class="mm-toggle">
+            <button id="mm-btn-rt" class="mm-active">↔ Round-Trip</button>
+            <button id="mm-btn-ow">→ One-Way</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="mm-policy-award" class="mm-policy mm-award-p">
+      <div class="mm-plabel">✈ Award Ticket Policy</div>
+      <p id="mm-award-text"></p>
+      <p id="mm-partner-note" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid rgba(94,53,177,.2);font-size:12px;color:#5E35B1;font-style:italic;line-height:1.5;">
+        📌 <strong>Partner booking note:</strong> Booking infant tickets on partner-operated flights must be done by calling the issuing airline directly or at check-in. Pricing is based on the ticket-issuing airline's policy — not the operating airline's policy.
+      </p>
+    </div>
+    <div id="mm-policy-cash" class="mm-policy mm-cash-p" style="margin-top:10px;">
+      <div class="mm-plabel">💳 Cash Ticket Policy</div>
+      <p id="mm-cash-text"></p>
+    </div>
+
+    <!-- CASH INPUTS -->
+    <div id="mm-cash-section" class="mm-show">
+      <div class="mm-slabel">Step 2 — Cash Ticket Details</div>
+      <div class="mm-card">
+        <div class="mm-grid">
+          <div class="mm-field">
+            <label>Adult Ticket Price (one-way)</label>
+            <input type="number" id="mm-cash-price" value="0" min="0" placeholder="$0">
+            <div class="mm-hint">One-way adult fare in USD</div>
+          </div>
+          <div class="mm-field">
+            <label>Infant Cash Fee %</label>
+            <input type="text" id="mm-cash-pct-display" value="—" readonly style="background:#F5F5F5;color:var(--mm-mid);">
+            <div class="mm-hint">Auto-filled from airline selection</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AWARD INPUTS -->
+    <div id="mm-award-section" class="mm-hide">
+      <div class="mm-slabel">Step 2 — Award Ticket Details</div>
+      <div class="mm-card">
+        <div class="mm-grid">
+          <div class="mm-field">
+            <label>Adult Award Miles (one-way)</label>
+            <input type="number" id="mm-awd-miles" value="0" min="0" placeholder="0">
+            <div class="mm-hint">Miles/Avios for one adult seat</div>
+          </div>
+          <div class="mm-field">
+            <label>Adult Award Cash Fees (one-way)</label>
+            <input type="number" id="mm-awd-cash-price" value="0" min="0" placeholder="$0">
+            <div class="mm-hint">The cash amount charged alongside your miles — taxes, fuel surcharges (YQ), carrier &amp; airport fees shown on your award booking confirmation</div>
+          </div>
+          <div class="mm-field">
+            <label>Infant Miles % (auto)</label>
+            <input type="text" id="mm-awd-pts-pct" value="—" readonly style="background:#F5F5F5;color:var(--mm-mid);">
+            <div class="mm-hint">% of adult miles charged for infant</div>
+          </div>
+          <div class="mm-field">
+            <label>Infant Cash Fee % on Award (auto)</label>
+            <input type="text" id="mm-awd-cash-pct" value="—" readonly style="background:#F5F5F5;color:var(--mm-mid);">
+            <div class="mm-hint">Cash % applied even on award bookings</div>
+          </div>
+        </div>
+
+        <!-- Cash-fare input: shown only for cash-based programs (Delta, AA, United, Air France, etc.)
+             These airlines charge infant fee as % of the RETAIL cash price, not the award cash fees -->
+        <div id="mm-retail-fare-row" style="display:none;margin-top:14px;background:#EDE7F6;border-left:4px solid #5E35B1;border-radius:0 var(--mm-r) var(--mm-r) 0;padding:14px 16px;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#5E35B1;margin-bottom:6px;">💡 Infant Fee Based on Retail Cash Price — Not Your Award Fees</div>
+          <p style="font-size:12.5px;color:#2B2B2B;line-height:1.5;margin-bottom:10px;">This airline calculates the infant fee as <strong id="mm-retail-pct-label">10%</strong> of what the ticket would cost as a <em>regular cash ticket</em> — regardless of what you paid in miles. Look up the current one-way cash price on <span id="mm-retail-airline-name">the airline</span>'s website and enter it below.</p>
+          <div class="mm-grid">
+            <div class="mm-field">
+              <label>Current Retail Cash Price of Adult Ticket (one-way)</label>
+              <input type="number" id="mm-retail-fare" value="0" min="0" placeholder="$0">
+              <div class="mm-hint">The cash ticket price shown on the airline's website today — the infant fee is calculated as a % of this number, not of your award fees</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Surcharge notification — shown only for BA, Lufthansa, Swiss -->
+        <div id="mm-srchg-note" style="display:none;margin-top:14px;background:#FFF8E1;border-left:4px solid #F9A825;border-radius:0 var(--mm-r) var(--mm-r) 0;padding:12px 16px;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#7B5800;margin-bottom:5px;">⚠ Infant % Also Applies to Your Award Cash Fees</div>
+          <p id="mm-srchg-note-text" style="font-size:13px;color:#5D4037;line-height:1.5;"></p>
+        </div>
+
+        <div class="mm-grid" style="margin-top:14px;">
+          <div class="mm-field">
+            <label>Gov. Taxes &amp; Fees per Infant (one-way)</label>
+            <input type="number" id="mm-awd-taxes" value="0" min="0" placeholder="$0">
+            <div class="mm-hint">Any additional government taxes or airport fees charged specifically per infant (enter $0 if already included in the award cash fees above)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="mm-slabel">Your Cost Summary</div>
+
+    <div id="mm-cash-results" class="mm-results mm-show">
+      <div class="mm-rhead"><div class="mm-dot"></div><span>Cash Ticket Breakdown</span></div>
+      <div class="mm-rows">
+        <div class="mm-row"><div class="mm-rl">Adult ticket cost (total trip)</div><div class="mm-rv" id="mm-r-adult-cost">$0</div></div>
+        <div class="mm-row"><div class="mm-rl">Infant fee — one-way, per infant</div><div class="mm-rv" id="mm-r-infant-ow">$0</div></div>
+        <div class="mm-row"><div class="mm-rl">Total infant cost</div><div class="mm-rv" id="mm-r-infant-total">$0</div></div>
+      </div>
+      <div class="mm-grand">
+        <div><div class="mm-gtl">Total Trip Cost</div><div class="mm-gts" id="mm-r-grand-sub">Adults + infants · round-trip</div></div>
+        <div class="mm-gtv" id="mm-r-grand-total">$0</div>
+      </div>
+    </div>
+
+    <div id="mm-award-results" class="mm-results mm-hide">
+      <div class="mm-rhead"><div class="mm-dot"></div><span>Award Ticket Breakdown</span></div>
+      <div class="mm-rows">
+        <div class="mm-row"><div class="mm-rl">Adult miles — total trip</div><div class="mm-rv" id="mm-r-adult-miles">0 pts</div></div>
+        <div class="mm-row"><div class="mm-rl">Adult cash fees — total trip</div><div class="mm-rv" id="mm-r-adult-cash-fees">$0</div></div>
+        <div class="mm-row"><div class="mm-rl">Infant miles — one-way, per infant</div><div class="mm-rv" id="mm-r-infant-miles-ow">0 pts</div></div>
+        <div class="mm-row"><div class="mm-rl">Total infant miles (all infants, full trip)</div><div class="mm-rv" id="mm-r-infant-miles-total">0 pts</div></div>
+        <div class="mm-row mm-sub"><div class="mm-rl">Infant cash fee on award — one-way, per infant</div><div class="mm-rv" id="mm-r-infant-cash-ow">$0</div></div>
+      </div>
+      <div class="mm-atots">
+        <div class="mm-atb"><div class="mm-atbl">🏆 Total Miles</div><div class="mm-atbv" id="mm-r-award-miles-grand">0</div><div class="mm-atbu" id="mm-r-award-miles-unit">pts · adults + infants</div></div>
+        <div class="mm-atb"><div class="mm-atbl">💵 Total Cash Due</div><div class="mm-atbv" id="mm-r-award-cash-grand">$0</div><div class="mm-atbu">adult fees + infant fees + taxes</div></div>
+      </div>
+    </div>
+
+    <div id="mm-warnbox" class="mm-warn"></div>
+    <p class="mm-disc">Estimates only — always verify directly with your airline before booking.<br>Policies updated April 2025. Research by <a href="https://monkeymiles.boardingarea.com" target="_blank">Monkey Miles</a>.</p>
+
+    <!-- REFERENCE TABLE -->
+    <div class="mm-slabel" style="margin-top:52px;">Full Airline Reference Database</div>
+    <div class="mm-ref-head">
+      <h2>✈ Alliance Infant Policies — All 59 Airlines</h2>
+      <p>Star Alliance · oneworld · SkyTeam &nbsp;|&nbsp; Click any column to sort · Search by name or policy · Filter by alliance</p>
+    </div>
+    <div class="mm-ref-ctrl">
+      <input class="mm-rsearch" id="mm-rsearch" type="text" placeholder="Search airline, policy, or notes…">
+      <div class="mm-chips">
+        <div class="mm-chip mm-active" data-a="All">All</div>
+        <div class="mm-chip" data-a="Star Alliance">⭐ Star Alliance</div>
+        <div class="mm-chip" data-a="oneworld">🌍 oneworld</div>
+        <div class="mm-chip" data-a="SkyTeam">🌐 SkyTeam</div>
+      </div>
+      <div class="mm-rcount" id="mm-rcount">59 airlines</div>
+    </div>
+    <div class="mm-ref-wrap">
+      <div class="mm-tscroll">
+        <table class="mm-t" id="mm-table">
+          <thead><tr>
+            <th data-col="0">Alliance<span class="mm-si">↕</span></th>
+            <th data-col="1">Airline<span class="mm-si">↕</span></th>
+            <th data-col="2">Domestic<span class="mm-si">↕</span></th>
+            <th data-col="3">Intl Cash %<span class="mm-si">↕</span></th>
+            <th data-col="4">Award Fee Type<span class="mm-si">↕</span></th>
+            <th data-col="5">Booking<span class="mm-si">↕</span></th>
+            <th data-col="6">Bassinet<span class="mm-si">↕</span></th>
+            <th data-col="7">Min Age<span class="mm-si">↕</span></th>
+            <th>Notes / Special Rules</th>
+          </tr></thead>
+          <tbody id="mm-tbody"></tbody>
+        </table>
+        <div class="mm-noresults" id="mm-noresults">No airlines match your search.</div>
+      </div>
+    </div>
+
+  </div><!-- /mm-wrap -->
+</div><!-- /mm-calc -->
+
+<script>
+(function() {
+  'use strict';
+
+  // ── DATA ──────────────────────────────────────────────────────────────────
+  var AIRLINES = [
+    {name:"Aegean Airlines",alliance:"Star Alliance",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (Miles+Bonus), even on award bookings.",
+     cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Online / Phone",bassinet:"Yes",minAge:7,
+     notes:"Miles+Bonus. Standard cash-based rate.",type:"cash",warn:""},
+    {name:"Air Canada",alliance:"Star Alliance",cashPct:10,ptsPct:0,cashAwdPct:0,srchg:false,partnerNote:true,
+     awdTxt:"FLAT FEE: 2,500 Aeroplan pts OR $25 CAD one-way — not a % of fare. Works on any airline, any cabin. Best deal available.",
+     cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Online",bassinet:"Yes",minAge:7,
+     notes:"Best infant award program. Flat fee regardless of airline or cabin. No fuel surcharges.",type:"flat",
+     warn:"Aeroplan flat-fee ($25 CAD / 2,500 pts) is fixed — not percentage-based. Enter it manually in the Taxes & Fees row above."},
+    {name:"Air China",alliance:"Star Alliance",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (PhoenixMiles). Phone required; allow extra lead time.",
+     cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Phone",bassinet:"Yes",minAge:14,notes:"PhoenixMiles. Phone only — allow extra lead time.",type:"cash",warn:""},
+    {name:"Air India",alliance:"Star Alliance",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (Flying Returns).",
+     cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Phone",bassinet:"Yes",minAge:0,notes:"Flying Returns. Phone required.",type:"cash",warn:""},
+    {name:"Air New Zealand",alliance:"Star Alliance",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (Airpoints) — applies in all cabin classes.",
+     cashTxt:"International: 10% of the adult cash fare — all cabins.",
+     booking:"Online / Phone",bassinet:"Yes",minAge:0,notes:"Airpoints. Cash-based in all cabins.",type:"cash",warn:""},
+    {name:"All Nippon Airways (ANA)",alliance:"Star Alliance",cashPct:10,ptsPct:10,cashAwdPct:0,srchg:false,partnerNote:true,
+     awdTxt:"ANA-operated flights: 10% of adult MILES + taxes. Partner award flights: FULL adult mile rate for infant — no discount at all.",
+     cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Online / Phone",bassinet:"Yes",minAge:8,
+     notes:"10% miles on ANA metal only. Partner flights charge FULL adult miles for infant — no discount.",type:"mixed",
+     warn:"ANA miles on partner flights (United, Lufthansa, etc.) charge the infant FULL adult miles — no discount. Calculator shows ANA-metal 10% rate only."},
+    {name:"Asiana Airlines",alliance:"Star Alliance",cashPct:10,ptsPct:10,cashAwdPct:0,srchg:false,partnerNote:true,
+     awdTxt:"Asiana-operated flights: FREE miles (0% mileage) — only fuel surcharges & airport fees apply. Partner awards: 10% of adult miles + taxes. Merging with Korean Air.",
+     cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Phone",bassinet:"Yes",minAge:7,
+     notes:"Asiana metal: FREE miles — fees only. Partner awards: 10% miles. Merging with Korean Air (SKYPASS).",type:"free",
+     warn:"On Asiana-operated flights, lap infant miles are FREE. Only fuel surcharges and airport fees apply — enter those in the Taxes & Fees row."},
+    {name:"Avianca",alliance:"Star Alliance",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (LifeMiles).",cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Online / Phone",bassinet:"Yes",minAge:8,notes:"LifeMiles.",type:"cash",warn:""},
+    {name:"Copa Airlines",alliance:"Star Alliance",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (ConnectMiles). Must call to add infant.",
+     cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Phone",bassinet:"Yes",minAge:7,notes:"ConnectMiles. Phone required to add infant.",type:"cash",warn:""},
+    {name:"Croatia Airlines",alliance:"Star Alliance",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (Miles&More partner).",cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Phone",bassinet:"Yes",minAge:7,notes:"Miles&More partner. Phone required.",type:"cash",warn:""},
+    {name:"EgyptAir",alliance:"Star Alliance",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (EgyptAir Plus).",cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Phone",bassinet:"Yes",minAge:7,notes:"EgyptAir Plus. Phone required.",type:"cash",warn:""},
+    {name:"Ethiopian Airlines",alliance:"Star Alliance",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (ShebaMiles). Phone required.",cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Phone",bassinet:"Yes",minAge:8,notes:"ShebaMiles. Phone required.",type:"cash",warn:""},
+    {name:"EVA Air",alliance:"Star Alliance",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (Infinity MileageLands).",cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Online / Phone",bassinet:"Yes",minAge:7,notes:"Infinity MileageLands.",type:"cash",warn:""},
+    {name:"Kenya Airways",alliance:"Star Alliance",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (Asante Rewards).",cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Phone",bassinet:"Yes",minAge:7,notes:"Asante Rewards. Phone required.",type:"cash",warn:""},
+    {name:"LOT Polish Airlines",alliance:"Star Alliance",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (Miles&More partner).",cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Online / Phone",bassinet:"Yes",minAge:7,notes:"Miles&More partner.",type:"cash",warn:""},
+    {name:"Lufthansa",alliance:"Star Alliance",cashPct:10,ptsPct:0,cashAwdPct:0,srchg:true,
+     awdTxt:"Award: taxes + fuel surcharges only — no % of miles charged as a base. Revenue: 10% of cash fare. No First Class child discounts from March 2025.",
+     cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Online / Phone",bassinet:"Yes",minAge:14,
+     notes:"Miles & More: surcharges + taxes only on awards. No First Class child discount from Mar 2025.",type:"mixed",
+     warn:"Miles & More charges only fuel surcharges + taxes on award tickets — no base % of miles. Enter the full cash/surcharge amount in the surcharge row."},
+    {name:"Shenzhen Airlines",alliance:"Star Alliance",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (Air China group).",cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Phone",bassinet:"Yes",minAge:14,notes:"Air China group. Phone required.",type:"cash",warn:""},
+    {name:"Singapore Airlines",alliance:"Star Alliance",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes — applies even on KrisFlyer award bookings. Cash price used, not miles.",
+     cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Online / Phone",bassinet:"Yes",minAge:0,notes:"KrisFlyer: cash-based even on award tickets.",type:"cash",warn:""},
+    {name:"South African Airways",alliance:"Star Alliance",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (Voyager).",cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Phone",bassinet:"Yes",minAge:7,notes:"Voyager program. Phone required.",type:"cash",warn:""},
+    {name:"Swiss International Air Lines",alliance:"Star Alliance",cashPct:10,ptsPct:0,cashAwdPct:0,srchg:true,
+     awdTxt:"Award: taxes + fuel surcharges only — no base % of miles (same Miles & More group as Lufthansa).",
+     cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Online / Phone",bassinet:"Yes",minAge:14,
+     notes:"Miles & More group: surcharges + taxes only on awards.",type:"mixed",warn:""},
+    {name:"TAP Air Portugal",alliance:"Star Alliance",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (Miles&Go).",cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Online / Phone",bassinet:"Yes",minAge:7,notes:"Miles&Go.",type:"cash",warn:""},
+    {name:"Thai Airways",alliance:"Star Alliance",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (Royal Orchid Plus).",cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Phone",bassinet:"Yes",minAge:7,notes:"Royal Orchid Plus. Phone required.",type:"cash",warn:""},
+    {name:"Turkish Airlines",alliance:"Star Alliance",cashPct:10,ptsPct:10,cashAwdPct:0,srchg:false,
+     awdTxt:"10% of adult MILES + small taxes. No YQ fuel surcharge on infant. Works on Turkish-operated and Star Alliance partner flights.",
+     cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Online / Phone",bassinet:"Yes",minAge:0,
+     notes:"Miles&Smiles: miles-based, no YQ on infant. Works on Star Alliance partners too.",type:"miles",warn:""},
+    {name:"United Airlines",alliance:"Star Alliance",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes — applies even on MileagePlus award bookings. Fee capped at ~$250 one-way.",
+     cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Online / Phone",bassinet:"Yes",minAge:7,
+     notes:"MileagePlus: cash-based even on awards. Fee capped ~$250 one-way.",type:"cash",
+     warn:"United caps the infant fee at approximately $250 one-way — a meaningful saving on premium cabin tickets."},
+    {name:"Alaska Airlines",alliance:"oneworld",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,partnerNote:true,
+     awdTxt:"Mileage Plan partner awards: FULL adult cash fare for infant — no discount. Alaska own flights: 10% of cash fare. Avoid Mileage Plan for partner infant awards.",
+     cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Phone",bassinet:"Yes",minAge:7,
+     notes:"Partner awards via Mileage Plan charge infant the FULL adult cash fare. Book via partner's own program instead.",type:"cash",
+     warn:"Alaska Mileage Plan charges the FULL adult cash fare for infants on partner award flights. Use the partner airline's own program to save."},
+    {name:"American Airlines",alliance:"oneworld",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes — applies even on AAdvantage mile awards. Not miles-based.",
+     cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Online / Phone",bassinet:"Yes",minAge:2,notes:"AAdvantage: cash-based even on award tickets.",type:"cash",warn:""},
+    {name:"British Airways",alliance:"oneworld",cashPct:10,ptsPct:10,cashAwdPct:0,srchg:true,partnerNote:true,
+     awdTxt:"10% of adult Avios + 10% of the total cash amount at checkout (YQ + all fees combined — BA does not break down fee types). If adult pays 0 Avios, infant pays 0 Avios. Infant turns 2 mid-trip: return seat free. Bookable online.",
+     cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Online",bassinet:"Yes",minAge:0,
+     notes:"Best oneworld award option. 10% Avios + 10% of full cash at checkout. 0 Avios adult = 0 Avios infant. Infant turns 2 mid-trip: return seat free.",type:"miles",warn:""},
+    {name:"Cathay Pacific",alliance:"oneworld",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"US-touching routes: 25% of adult CASH fare. All other international: 10% of adult cash fare.",
+     cashTxt:"US-touching routes: 25% of adult cash fare. Other international: 10%.",
+     booking:"Online / Phone",bassinet:"Yes",minAge:0,
+     notes:"US routes = 25% (not 10%). Other international routes = 10%.",type:"cash",
+     warn:"Cathay Pacific charges 25% (not 10%) for flights to/from the US. If this is a US route, manually adjust the Infant Cash Fee % to 25%."},
+    {name:"Finnair",alliance:"oneworld",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (Finnair Plus).",cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Online / Phone",bassinet:"Yes",minAge:0,notes:"Finnair Plus. Cash-based on award tickets.",type:"cash",warn:""},
+    {name:"Iberia",alliance:"oneworld",cashPct:10,ptsPct:10,cashAwdPct:0,srchg:false,partnerNote:true,
+     awdTxt:"Via BAEC (British Airways): 10% of Avios + 10% of cash element. Direct Iberia award bookings have inconsistent infant pricing — use BAEC instead.",
+     cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Online / Phone",bassinet:"Yes",minAge:0,
+     notes:"Use BAEC to book Iberia awards — direct Iberia award infant pricing is inconsistent.",type:"miles",warn:""},
+    {name:"Japan Airlines (JAL)",alliance:"oneworld",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (JAL Mileage Bank).",cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Online / Phone",bassinet:"Yes",minAge:0,notes:"JAL Mileage Bank. Cash-based on award tickets.",type:"cash",warn:""},
+    {name:"Malaysia Airlines",alliance:"oneworld",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (Enrich).",cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Online / Phone",bassinet:"Yes",minAge:0,notes:"Enrich program.",type:"cash",warn:""},
+    {name:"Qantas",alliance:"oneworld",cashPct:0,ptsPct:0,cashAwdPct:0,srchg:false,
+     awdTxt:"Taxes + compulsory fees ONLY — no % of miles or cash. Best infant policy in oneworld.",
+     cashTxt:"Domestic & international: taxes and compulsory fees only — no percentage of adult fare charged.",
+     booking:"Online / Phone",bassinet:"Yes",minAge:0,
+     notes:"Taxes/fees only — no base infant fare. Best oneworld policy.",type:"free",
+     warn:"Qantas charges taxes and fees only — no base infant fare percentage. Enter your expected taxes/fees in the Taxes & Fees row."},
+    {name:"Qatar Airways",alliance:"oneworld",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes. Children under age 9 NOT allowed in First Class. Award premium cabin workaround: search economy, then select business.",
+     cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Online (workaround) / Phone",bassinet:"Yes",minAge:0,
+     notes:"Under age 9 banned from First Class. Award premium cabin: search economy then select business.",type:"cash",
+     warn:"Qatar Airways does not allow children under age 9 in First Class. For award premium cabin bookings, search economy class then switch to business."},
+    {name:"Royal Air Maroc",alliance:"oneworld",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (Safar Flyer).",cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Phone",bassinet:"Yes",minAge:7,notes:"Safar Flyer. Phone required.",type:"cash",warn:""},
+    {name:"Royal Jordanian",alliance:"oneworld",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (Royal Plus).",cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Phone",bassinet:"Yes",minAge:7,notes:"Royal Plus. Phone required.",type:"cash",warn:""},
+    {name:"SriLankan Airlines",alliance:"oneworld",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (FlySmiLes).",cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Phone",bassinet:"Yes",minAge:7,notes:"FlySmiLes. Phone required.",type:"cash",warn:""},
+    {name:"Aeroflot",alliance:"SkyTeam",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (Aeroflot Bonus).",cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Phone",bassinet:"Yes",minAge:7,notes:"Aeroflot Bonus. Phone required.",type:"cash",warn:""},
+    {name:"Aeromexico",alliance:"SkyTeam",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (Club Premier).",cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Online / Phone",bassinet:"Yes",minAge:0,notes:"Club Premier.",type:"cash",warn:""},
+    {name:"Air France",alliance:"SkyTeam",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,partnerNote:true,
+     awdTxt:"Economy/Business: 10% of CASH fare (Flying Blue). La Premiere (First Class): 100% of adult fare. Flying Blue infant tickets only on Air France/KLM-operated flights — not partner metal.",
+     cashTxt:"Economy/Business: 10% of adult cash fare. La Premiere (First Class): 100% of full adult fare.",
+     booking:"Phone",bassinet:"Yes",minAge:0,
+     notes:"La Premiere (First Class) = 100% of adult fare. Flying Blue: AF/KLM flights only.",type:"cash",
+     warn:"Air France charges 100% of the adult fare for infants in La Premiere (First Class). Flying Blue can only issue infant tickets on AF/KLM-operated flights."},
+    {name:"China Eastern Airlines",alliance:"SkyTeam",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (Eastern Miles).",cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Phone",bassinet:"Yes",minAge:14,notes:"Eastern Miles. Phone required.",type:"cash",warn:""},
+    {name:"China Southern Airlines",alliance:"SkyTeam",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (Sky Pearl Club).",cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Phone",bassinet:"Yes",minAge:14,notes:"Sky Pearl Club. Phone required.",type:"cash",warn:""},
+    {name:"Czech Airlines",alliance:"SkyTeam",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (OK Plus).",cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Phone",bassinet:"Yes",minAge:7,notes:"OK Plus. Phone required.",type:"cash",warn:""},
+    {name:"Delta Air Lines",alliance:"SkyTeam",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes — applies even on SkyMiles award bookings. Cash price used, not miles redeemed.",
+     cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Online / Phone",bassinet:"Yes",minAge:7,
+     notes:"SkyMiles: cash-based even on award tickets — cash price, not miles.",type:"cash",warn:""},
+    {name:"Garuda Indonesia",alliance:"SkyTeam",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (GarudaMiles).",cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Phone",bassinet:"Yes",minAge:14,notes:"GarudaMiles. Phone required.",type:"cash",warn:""},
+    {name:"ITA Airways",alliance:"SkyTeam",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (Volare).",cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Online / Phone",bassinet:"Yes",minAge:0,notes:"Volare program.",type:"cash",warn:""},
+    {name:"KLM",alliance:"SkyTeam",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,partnerNote:true,
+     awdTxt:"10% of adult CASH fare + taxes (Flying Blue). Infant tickets only on AF/KLM-operated flights.",
+     cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Phone",bassinet:"Yes",minAge:0,
+     notes:"Flying Blue: AF/KLM flights only — partner legs must be booked separately.",type:"cash",
+     warn:"Flying Blue (KLM) can only issue infant tickets on Air France/KLM-operated flights. Partner airline legs must be ticketed separately."},
+    {name:"Korean Air",alliance:"SkyTeam",cashPct:10,ptsPct:10,cashAwdPct:0,srchg:false,partnerNote:true,
+     awdTxt:"Korean Air-operated flights: 10% of adult MILES + taxes (SKYPASS). SkyTeam partner award flights: lap infant CANNOT be booked — infant must purchase own seat at full adult mile rate.",
+     cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Phone",bassinet:"Yes",minAge:0,
+     notes:"SKYPASS: 10% miles on Korean Air flights. SkyTeam partner awards: lap infant cannot be booked at all.",type:"miles",
+     warn:"Korean Air SKYPASS cannot book lap infants on SkyTeam partner award flights. The infant must purchase a full adult-priced seat on partner flights."},
+    {name:"Middle East Airlines (MEA)",alliance:"SkyTeam",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (Cedar Miles).",cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Phone",bassinet:"Yes",minAge:7,notes:"Cedar Miles. Phone required.",type:"cash",warn:""},
+    {name:"Saudia",alliance:"SkyTeam",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (AlFursan).",cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Phone",bassinet:"Yes",minAge:7,notes:"AlFursan program.",type:"cash",warn:""},
+    {name:"TAROM",alliance:"SkyTeam",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (Fly Tarom Plus).",cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Phone",bassinet:"Yes",minAge:7,notes:"Fly Tarom Plus. Phone required.",type:"cash",warn:""},
+    {name:"Vietnam Airlines",alliance:"SkyTeam",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (Lotusmiles).",cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Phone",bassinet:"Yes",minAge:7,notes:"Lotusmiles program.",type:"cash",warn:""},
+    {name:"Xiamen Airlines",alliance:"SkyTeam",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
+     awdTxt:"10% of adult CASH fare + taxes (China Southern group).",cashTxt:"International: 10% of the adult cash fare.",
+     booking:"Phone",bassinet:"Yes",minAge:14,notes:"China Southern group. Phone required.",type:"cash",warn:""}
+  ];
+  AIRLINES.sort(function(a,b){return a.name.localeCompare(b.name);});
+
+  // ── STATE ─────────────────────────────────────────────────────────────────
+  var ticketType = 'cash', tripType = 'roundtrip', currentAirline = null;
+  var sortCol = 1, sortAsc = true, activeAlliance = 'All';
+
+  // ── HELPERS ───────────────────────────────────────────────────────────────
+  function id(x){ return document.getElementById(x); }
+  function f$(n){ return n===0?'$0':'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function fP(n){ return n===0?'0 pts':n.toLocaleString('en-US')+' pts'; }
+  function show(el){ if(el){el.classList.remove('mm-hide');el.classList.add('mm-show');} }
+  function hide(el){ if(el){el.classList.remove('mm-show');el.classList.add('mm-hide');} }
+  function visible(el){ if(el){el.classList.add('mm-visible');} }
+  function invisible(el){ if(el){el.classList.remove('mm-visible');} }
+
+  // ── SETUP DROPDOWN ────────────────────────────────────────────────────────
+  function buildDropdown(){
+    var sel = id('mm-airline');
+    if(!sel) return;
+    AIRLINES.forEach(function(a){
+      var o = document.createElement('option');
+      o.value = a.name;
+      o.textContent = a.name;
+      sel.appendChild(o);
+    });
+  }
+
+  // ── TICKET TYPE ───────────────────────────────────────────────────────────
+  function setTicketType(t){
+    ticketType = t;
+    var bc = id('mm-btn-cash'), ba = id('mm-btn-award');
+    var cs = id('mm-cash-section'), as_ = id('mm-award-section');
+    var cr = id('mm-cash-results'), ar = id('mm-award-results');
+    if(!bc) return;
+    bc.classList.toggle('mm-active', t==='cash');
+    ba.classList.toggle('mm-active', t==='award');
+    t==='cash' ? show(cs) : hide(cs);
+    t==='award' ? show(as_) : hide(as_);
+    t==='cash' ? show(cr) : hide(cr);
+    t==='award' ? show(ar) : hide(ar);
+    calculate();
+  }
+
+  // ── TRIP TYPE ─────────────────────────────────────────────────────────────
+  function setTripType(t){
+    tripType = t;
+    var br = id('mm-btn-rt'), bo = id('mm-btn-ow');
+    if(!br) return;
+    br.classList.toggle('mm-active', t==='roundtrip');
+    bo.classList.toggle('mm-active', t==='oneway');
+    calculate();
+  }
+
+  // ── AIRLINE CHANGE ────────────────────────────────────────────────────────
+  function onAirlineChange(){
+    var name = id('mm-airline') ? id('mm-airline').value : '';
+    currentAirline = null;
+    for(var i=0;i<AIRLINES.length;i++){ if(AIRLINES[i].name===name){currentAirline=AIRLINES[i];break;} }
+
+    var pa = id('mm-policy-award'), pc = id('mm-policy-cash'), wb = id('mm-warnbox');
+    var sn = id('mm-srchg-note');
+
+    if(!currentAirline){
+      invisible(pa); invisible(pc);
+      ['mm-cash-pct-display','mm-awd-pts-pct','mm-awd-cash-pct'].forEach(function(x){ var el=id(x); if(el)el.value='—'; });
+      if(sn) sn.style.display='none';
+      var rfr = id('mm-retail-fare-row'); if(rfr) rfr.style.display='none';
+      var rf  = id('mm-retail-fare');     if(rf)  rf.value=0;
+      if(wb) wb.style.display='none';
+      var pn = id('mm-partner-note'); if(pn) pn.style.display='none';
+      calculate(); return;
+    }
+
+    var at = id('mm-award-text'), ct = id('mm-cash-text');
+    if(at) at.textContent = currentAirline.awdTxt;
+    if(ct) ct.textContent = currentAirline.cashTxt;
+    visible(pa); visible(pc);
+
+    var cp = id('mm-cash-pct-display');
+    if(cp) cp.value = currentAirline.cashPct===0 ? 'Free / Fees Only' : currentAirline.cashPct+'%';
+    var pp = id('mm-awd-pts-pct');
+    if(pp) pp.value = currentAirline.ptsPct===0 ? '0% (cash-based or flat fee)' : currentAirline.ptsPct+'%';
+    var ap = id('mm-awd-cash-pct');
+    if(ap) ap.value = currentAirline.cashAwdPct===0 ? '0% (miles-based or flat fee)' : currentAirline.cashAwdPct+'%';
+
+    // Show surcharge notification for airlines that apply infant % to the cash fees amount
+    if(sn){
+      if(currentAirline.srchg){
+        var srchgPct = currentAirline.ptsPct > 0 ? currentAirline.ptsPct : currentAirline.cashAwdPct;
+        var nt = id('mm-srchg-note-text');
+        if(nt) nt.textContent = currentAirline.name+' applies the infant fee ('+srchgPct+'%) to '
+          +'the adult cash fees amount you entered above — so your infant\'s cash cost is '
+          +srchgPct+'% of both your adult miles AND '+srchgPct+'% of your adult cash fees. '
+          +'This is already included in the calculation automatically — no extra entry needed.';
+        sn.style.display='block';
+      } else {
+        sn.style.display='none';
+      }
+    }
+    if(wb){
+      if(currentAirline.warn){ wb.innerHTML='<strong>Important:</strong> '+currentAirline.warn; wb.style.display='block'; }
+      else { wb.style.display='none'; }
+    }
+    var pn = id('mm-partner-note');
+    if(pn) pn.style.display = currentAirline.partnerNote ? 'block' : 'none';
+
+    // Show retail fare input for cash-based award programs
+    var rfr = id('mm-retail-fare-row');
+    var rf  = id('mm-retail-fare');
+    var rpl = id('mm-retail-pct-label');
+    var ran = id('mm-retail-airline-name');
+    if(rfr){
+      if(currentAirline.cashAwdPct > 0){
+        rfr.style.display = 'block';
+        if(rpl) rpl.textContent = currentAirline.cashAwdPct + '%';
+        if(ran) ran.textContent = currentAirline.name + "'s";
+      } else {
+        rfr.style.display = 'none';
+        if(rf) rf.value = 0;
+      }
+    }
+    calculate();
+  }
+
+  // ── CALCULATE ─────────────────────────────────────────────────────────────
+  function gv(elId){ var el=id(elId); return el ? (parseFloat(el.value)||0) : 0; }
+  function gi(elId){ var el=id(elId); return el ? (Math.max(1,parseInt(el.value)||1)) : 1; }
+  function sv(elId,v){ var el=id(elId); if(el)el.textContent=v; }
+
+  function calculate(){
+    var route = id('mm-route') ? id('mm-route').value : 'international';
+    var adults = gi('mm-adults'), infants = gi('mm-infants');
+    var mult = tripType==='roundtrip' ? 2 : 1;
+    var dom = route==='domestic';
+    var sub = adults+' adult'+(adults>1?'s':'')+' + '+infants+' infant'+(infants>1?'s':'')+' · '+(mult===2?'round-trip':'one-way');
+
+    // If no airline selected, show a prompt in results and stop
+    if(!currentAirline){
+      sv('mm-r-adult-cost',    '—');
+      sv('mm-r-infant-ow',     '← Select an airline above');
+      sv('mm-r-infant-total',  '—');
+      sv('mm-r-grand-total',   '—');
+      sv('mm-r-grand-sub',     'Select an airline to see your cost');
+      sv('mm-r-adult-miles',        '—');
+      sv('mm-r-adult-cash-fees',    '—');
+      sv('mm-r-infant-miles-ow',    '← Select an airline above');
+      sv('mm-r-infant-miles-total', '—');
+      sv('mm-r-infant-cash-ow',     '—');
+      sv('mm-r-award-miles-grand',  '—');
+      sv('mm-r-award-cash-grand',   '—');
+      sv('mm-r-award-miles-unit',   'Select an airline to calculate');
+      return;
+    }
+
+    if(ticketType==='cash'){
+      var price = gv('mm-cash-price');
+      var pct = currentAirline.cashPct / 100;
+      var iOW = dom ? 0 : price * pct;
+      var aT = price * adults * mult;
+      var iT = iOW * infants * mult;
+      sv('mm-r-adult-cost',   f$(aT));
+      sv('mm-r-infant-ow',    dom ? 'FREE ✓' : f$(iOW));
+      sv('mm-r-infant-total', f$(iT));
+      sv('mm-r-grand-total',  f$(aT + iT));
+      sv('mm-r-grand-sub',    sub);
+    }
+
+    if(ticketType==='award'){
+      var miles      = gv('mm-awd-miles');
+      var cashP      = gv('mm-awd-cash-price');   // award cash fees (taxes/YQ shown on booking)
+      var retailFare = gv('mm-retail-fare');       // current retail cash price (for cash-based infant fee)
+      var taxes      = gv('mm-awd-taxes');
+
+      // pP = % of adult MILES charged for infant (BA, Turkish, Korean Air, Iberia, Asiana)
+      // cP = % of adult RETAIL CASH FARE charged for infant (Delta, AA, United, Air France, Singapore, etc.)
+      //      — this is 10% of what the ticket costs as a regular cash ticket, NOT 10% of award fees
+      // srchg programs (BA, Lufthansa, Swiss): infant % also applies to award cash fees (cashP)
+      var pP       = currentAirline.ptsPct    / 100;
+      var cP       = currentAirline.cashAwdPct / 100;
+      var srchgPct = pP > 0 ? pP : cP;
+
+      // Adult totals
+      var aMT    = miles * adults * mult;
+      var aCashT = cashP * adults * mult;
+
+      // Infant one-way costs
+      var iMOW = dom ? 0 : miles * pP;
+      // Cash-based: use retail fare. Surcharge-based (BA etc.): use award cash fees (cashP)
+      var iCOW = dom ? 0 : (currentAirline.srchg ? cashP * srchgPct : retailFare * cP);
+
+      // Infant totals
+      var iMT  = iMOW * infants * mult;
+      var iCT  = iCOW * infants * mult;
+      var taxT = taxes * infants * mult;
+
+      // Grand totals
+      var totM = aMT + iMT;
+      var totC = aCashT + iCT + taxT;
+
+      sv('mm-r-adult-miles',        fP(aMT));
+      sv('mm-r-adult-cash-fees',    f$(aCashT));
+      sv('mm-r-infant-miles-ow',    dom ? 'FREE ✓' : fP(iMOW));
+      sv('mm-r-infant-miles-total', fP(iMT));
+      sv('mm-r-infant-cash-ow',     dom ? 'FREE ✓' : f$(iCOW));
+      sv('mm-r-award-miles-grand',  totM.toLocaleString('en-US'));
+      sv('mm-r-award-cash-grand',   f$(totC));
+      sv('mm-r-award-miles-unit',   'pts · ' + sub);
+    }
+  }
+
+  // ── TABLE ─────────────────────────────────────────────────────────────────
+  var ATMAP = {miles:'🎯 Miles-Based',cash:'💵 Cash-Based',flat:'⭐ Flat Fee',free:'✅ Free Miles',mixed:'⚡ Mixed'};
+  function ac(a){ return a==='Star Alliance'?'star':a==='oneworld'?'one':'sky'; }
+
+  function renderTable(data){
+    var tb = id('mm-tbody'), nr = id('mm-noresults'), rc = id('mm-rcount');
+    if(!tb) return;
+    tb.innerHTML = '';
+    if(rc) rc.textContent = data.length+' airline'+(data.length===1?'':'s');
+    if(!data.length){ if(nr)nr.style.display='block'; return; }
+    if(nr) nr.style.display='none';
+    data.forEach(function(a){
+      var tr = document.createElement('tr');
+      var awd = (a.awdTxt||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+      var nts = (a.notes||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+      tr.innerHTML =
+        '<td><span class="mm-ab '+ac(a.alliance)+'">'+a.alliance+'</span></td>'+
+        '<td style="font-weight:600;white-space:nowrap">'+a.name+'</td>'+
+        '<td><span class="mm-ffree">Free ✓</span></td>'+
+        '<td style="font-family:\'Barlow Condensed\',sans-serif;font-weight:700;font-size:15px;text-align:center">'+
+          (a.cashPct===0?'<span style="color:#2E7D32">Fees Only</span>':a.cashPct+'%')+'</td>'+
+        '<td><span class="mm-at '+a.type+'">'+(ATMAP[a.type]||'—')+'</span><div class="mm-adesc">'+awd+'</div></td>'+
+        '<td style="font-size:12px;color:#555;white-space:nowrap">'+a.booking+'</td>'+
+        '<td style="text-align:center">'+(a.bassinet==='Yes'?'✅':'—')+'</td>'+
+        '<td style="text-align:center;font-weight:600;font-size:13px">'+(a.minAge===0?'—':a.minAge+'d')+'</td>'+
+        '<td class="mm-ncell">'+nts+'</td>';
+      tb.appendChild(tr);
+    });
+  }
+
+  function getFiltered(){
+    var q = (id('mm-rsearch') ? id('mm-rsearch').value : '').toLowerCase();
+    var filtered = AIRLINES.filter(function(a){
+      if(activeAlliance!=='All' && a.alliance!==activeAlliance) return false;
+      if(q && a.name.toLowerCase().indexOf(q)<0 &&
+              a.awdTxt.toLowerCase().indexOf(q)<0 &&
+              a.notes.toLowerCase().indexOf(q)<0 &&
+              a.alliance.toLowerCase().indexOf(q)<0) return false;
+      return true;
+    });
+    filtered.sort(function(a,b){
+      var va,vb;
+      if(sortCol===0){va=a.alliance;vb=b.alliance;}
+      else if(sortCol===3){va=a.cashPct;vb=b.cashPct;}
+      else if(sortCol===4){va=a.type;vb=b.type;}
+      else if(sortCol===5){va=a.booking;vb=b.booking;}
+      else if(sortCol===6){va=a.bassinet;vb=b.bassinet;}
+      else if(sortCol===7){va=a.minAge;vb=b.minAge;}
+      else{va=a.name;vb=b.name;}
+      if(typeof va==='number') return sortAsc?va-vb:vb-va;
+      return sortAsc?String(va).localeCompare(String(vb)):String(vb).localeCompare(String(va));
+    });
+    return filtered;
+  }
+
+  function filterTable(){ renderTable(getFiltered()); }
+
+  function sortTable(col){
+    if(sortCol===col){sortAsc=!sortAsc;}else{sortCol=col;sortAsc=true;}
+    var ths = document.querySelectorAll('#mm-table thead th');
+    ths.forEach(function(th,i){
+      th.classList.toggle('mm-sorted',i===col);
+      var si=th.querySelector('.mm-si');
+      if(si) si.textContent = i===col?(sortAsc?'↑':'↓'):'↕';
+    });
+    renderTable(getFiltered());
+  }
+
+  // ── BIND ALL EVENTS ───────────────────────────────────────────────────────
+  function bindEvents(){
+    // Airline dropdown
+    var sel = id('mm-airline');
+    if(sel) sel.addEventListener('change', onAirlineChange);
+
+    // Ticket type
+    var bc = id('mm-btn-cash'), ba = id('mm-btn-award');
+    if(bc) bc.addEventListener('click', function(){ setTicketType('cash'); });
+    if(ba) ba.addEventListener('click', function(){ setTicketType('award'); });
+
+    // Trip type
+    var br = id('mm-btn-rt'), bo = id('mm-btn-ow');
+    if(br) br.addEventListener('click', function(){ setTripType('roundtrip'); });
+    if(bo) bo.addEventListener('click', function(){ setTripType('oneway'); });
+
+    // Number inputs & selects that trigger calculate
+    ['mm-route','mm-cabin','mm-adults','mm-infants',
+     'mm-cash-price','mm-awd-miles','mm-awd-cash-price',
+     'mm-retail-fare','mm-awd-taxes'].forEach(function(elId){
+      var el = id(elId);
+      if(el) el.addEventListener('input', calculate);
+      if(el) el.addEventListener('change', calculate);
+    });
+
+    // Search
+    var rs = id('mm-rsearch');
+    if(rs) rs.addEventListener('input', filterTable);
+
+    // Alliance chips
+    var chips = document.querySelectorAll('#mm-calc .mm-chip');
+    chips.forEach(function(chip){
+      chip.addEventListener('click', function(){
+        chips.forEach(function(c){ c.classList.remove('mm-active'); });
+        chip.classList.add('mm-active');
+        activeAlliance = chip.getAttribute('data-a');
+        filterTable();
+      });
+    });
+
+    // Table sort headers
+    var ths = document.querySelectorAll('#mm-table thead th[data-col]');
+    ths.forEach(function(th){
+      th.addEventListener('click', function(){
+        sortTable(parseInt(th.getAttribute('data-col'),10));
+      });
+    });
+  }
+
+  // ── INIT (Elementor + WordPress safe) ────────────────────────────────────
+  // Elementor defers script execution and rebuilds the DOM after its own
+  // rendering cycle — DOMContentLoaded and setTimeout(0) both fire too early.
+  // Strategy: poll for #mm-calc every 100ms for up to 10 seconds, then init.
+  // A guard flag prevents double-initialization if called multiple times.
+
+  var mmInitDone = false;
+
+  function mmInit(){
+    if(mmInitDone) return;
+    // Make sure the key element actually exists before proceeding
+    if(!document.getElementById('mm-calc') || !document.getElementById('mm-airline')){
+      return; // not ready yet, poller will retry
+    }
+    mmInitDone = true;
+    buildDropdown();
+    renderTable(AIRLINES);
+    bindEvents();
+    calculate();
+  }
+
+  // Primary: MutationObserver watches for #mm-calc being added to the DOM
+  var mmObserver = new MutationObserver(function(){
+    if(document.getElementById('mm-airline') && !mmInitDone){
+      mmObserver.disconnect();
+      mmInit();
+    }
+  });
+  mmObserver.observe(document.body || document.documentElement, {
+    childList: true, subtree: true
+  });
+
+  // Fallback 1: DOMContentLoaded
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', function(){
+      setTimeout(mmInit, 50);
+    });
+  }
+
+  // Fallback 2: poll every 100ms for up to 10 seconds
+  // Catches Elementor's late DOM injection after its own render cycle
+  var mmPollCount = 0;
+  var mmPoller = setInterval(function(){
+    mmPollCount++;
+    if(mmInitDone || mmPollCount > 100){
+      clearInterval(mmPoller);
+      return;
+    }
+    mmInit();
+  }, 100);
+
+  // Fallback 3: window load (fires after all Elementor JS has run)
+  window.addEventListener('load', function(){
+    setTimeout(mmInit, 200);
+  });
+
+})(); // end IIFE — no global variables, no jQuery conflicts
+</script>
+</body>
+</html>
