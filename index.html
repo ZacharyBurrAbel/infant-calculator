@@ -1,30 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Calculate exactly what you'll pay in miles and cash to bring a lap infant on any Star Alliance, oneworld, or SkyTeam airline. Award and cash ticket pricing for all 59 alliance airlines.">
-  <title>Lap Infant Fee Calculator — Monkey Miles</title>
+<!-- ============================================================
+     MONKEY MILES — LAP INFANT FEE CALCULATOR  v10
+     
+     ELEMENTOR INSTALL INSTRUCTIONS:
+     1. Add an "HTML" widget (not a Text widget) to your page
+     2. Paste this entire file into the HTML field
+     3. IMPORTANT: In Elementor Settings > Advanced > Custom CSS,
+        make sure "Improved Asset Loading" is OFF (or add this
+        page to the exclusion list) — this setting can strip scripts
+     4. Also check: WP Dashboard > Elementor > Settings > Advanced
+        and disable "Improved CSS Loading" for this page
+     5. If scripts still don't run: add the HTML widget inside a
+        Section with "Custom HTML" — do NOT use Shortcode widget
+     ============================================================ -->
 
-  <!-- Favicon -->
-  <link rel="icon" href="https://monkeymiles.boardingarea.com/wp-content/uploads/2023/02/miles-head-transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 
-  <!-- Open Graph (looks good when shared on social) -->
-  <meta property="og:title" content="Lap Infant Fee Calculator — Monkey Miles">
-  <meta property="og:description" content="Find out exactly what you'll pay in miles and cash to fly with a lap infant on any alliance airline.">
-  <meta property="og:url" content="https://monkeymiles.github.io/infant-calculator/">
-  <meta property="og:type" content="website">
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-
-  <style>
-    /* Page-level reset — the tool itself is scoped to #mm-calc */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { min-height: 100vh; background: #F9F9F9; }
-
+<style>
 /* scoped to #mm-calc to avoid theme collisions */
 #mm-calc *,#mm-calc *::before,#mm-calc *::after{box-sizing:border-box;margin:0;padding:0;}
 #mm-calc{
@@ -171,33 +164,35 @@
 #mm-calc .mm-wt{color:#C55A00;font-weight:600;}
 #mm-calc .mm-noresults{text-align:center;padding:40px;font-family:'Barlow Condensed',sans-serif;font-size:16px;color:var(--mm-silver);background:var(--mm-white);display:none;}
 
-    /* Back-link bar */
-    .mm-topbar {
-      background: #111;
-      padding: 10px 20px;
-      text-align: center;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 12px;
-      letter-spacing: .10em;
-      text-transform: uppercase;
-    }
-    .mm-topbar a {
-      color: rgba(255,255,255,.60);
-      text-decoration: none;
-      transition: color .15s;
-    }
-    .mm-topbar a:hover { color: #fff; }
-    .mm-topbar a span { color: #C8102E; }
-  </style>
-</head>
-<body>
-
-  <!-- Back to Monkey Miles -->
-  <div class="mm-topbar">
-    <a href="https://monkeymiles.boardingarea.com" target="_blank">
-      ← Back to <span>Monkey Miles</span>
-    </a>
-  </div>
+/* BEST PROGRAMS RANKINGS */
+#mm-calc .mm-best-wrap{background:var(--mm-bg);padding:0 20px 8px;}
+#mm-calc .mm-best-inner{max-width:900px;margin:0 auto;}
+#mm-calc .mm-best-eyebrow{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mm-red);margin-bottom:8px;padding-top:32px;}
+#mm-calc .mm-best-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(20px,4vw,26px);text-transform:uppercase;color:var(--mm-black);letter-spacing:.03em;margin-bottom:6px;}
+#mm-calc .mm-best-sub{font-size:13px;color:var(--mm-mid);margin-bottom:20px;line-height:1.55;max-width:620px;}
+#mm-calc .mm-best-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;}
+@media(max-width:600px){#mm-calc .mm-best-grid{grid-template-columns:1fr;}}
+#mm-calc .mm-best-card{background:var(--mm-white);border:1px solid var(--mm-border);border-radius:var(--mm-r);padding:20px 18px;position:relative;overflow:hidden;box-shadow:var(--mm-s1);}
+#mm-calc .mm-best-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+#mm-calc .mm-best-card.rank1::before{background:var(--mm-red);}
+#mm-calc .mm-best-card.rank2::before{background:var(--mm-navy);}
+#mm-calc .mm-best-card.rank3::before{background:var(--mm-purple);}
+#mm-calc .mm-best-rank{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:6px;}
+#mm-calc .mm-best-card.rank1 .mm-best-rank{color:var(--mm-red);}
+#mm-calc .mm-best-card.rank2 .mm-best-rank{color:var(--mm-navy);}
+#mm-calc .mm-best-card.rank3 .mm-best-rank{color:var(--mm-purple);}
+#mm-calc .mm-best-airline{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:24px;color:var(--mm-black);line-height:1;margin-bottom:3px;}
+#mm-calc .mm-best-program{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:11px;color:var(--mm-silver);text-transform:uppercase;letter-spacing:.09em;margin-bottom:14px;}
+#mm-calc .mm-best-fee{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:12px;padding:4px 10px;border-radius:3px;margin-bottom:14px;letter-spacing:.04em;}
+#mm-calc .mm-best-card.rank1 .mm-best-fee{background:#F5E6E9;color:var(--mm-red);}
+#mm-calc .mm-best-card.rank2 .mm-best-fee{background:#E8EDF5;color:var(--mm-navy);}
+#mm-calc .mm-best-card.rank3 .mm-best-fee{background:var(--mm-purple-bg);color:var(--mm-purple);}
+#mm-calc .mm-best-desc{font-size:13px;color:var(--mm-mid);line-height:1.6;}
+#mm-calc .mm-best-desc strong{color:var(--mm-charcoal);font-weight:600;}
+#mm-calc .mm-best-caveat{margin-top:10px;font-size:11.5px;color:var(--mm-silver);line-height:1.5;font-style:italic;}
+#mm-calc .mm-best-note{padding:14px 16px;background:var(--mm-white);border-radius:var(--mm-r);border:1px solid var(--mm-border);border-left:3px solid var(--mm-red);font-size:12.5px;color:var(--mm-mid);line-height:1.65;box-shadow:var(--mm-s1);}
+#mm-calc .mm-best-note strong{color:var(--mm-charcoal);}
+</style>
 
 <div id="mm-calc">
 
@@ -207,6 +202,55 @@
       <div class="mm-badge">✈ Monkey Miles Tool</div>
       <h1>Lap Infant<br><span>Fee Calculator</span></h1>
       <p>Find out exactly what you'll pay — in miles <em>and</em> cash — to bring your baby along on any alliance airline. Full reference table below.</p>
+    </div>
+  </div>
+
+  <!-- BEST PROGRAMS RANKINGS -->
+  <div class="mm-best-wrap">
+    <div class="mm-best-inner">
+      <div class="mm-best-eyebrow">Know Before You Book</div>
+      <div class="mm-best-title">Best Programs for Flying with a Lap Infant</div>
+      <div class="mm-best-sub">Not all award programs treat lap infants the same. These three stand out — knowing which program to book through can save you hundreds of dollars on a single trip.</div>
+      <div class="mm-best-grid">
+
+        <div class="mm-best-card rank1">
+          <div class="mm-best-rank">🥇 &nbsp;#1 Overall</div>
+          <div class="mm-best-airline">Alaska Airlines</div>
+          <div class="mm-best-program">Atmos Rewards</div>
+          <div class="mm-best-fee">Taxes Only — No Fee</div>
+          <div class="mm-best-desc">
+            <strong>Industry-best policy.</strong> Atmos Rewards charges only applicable government taxes for lap infants on long-haul international award tickets — on Alaska, Hawaiian, <em>and</em> partner-operated flights booked on Atmos stock. That's often $5–$50 total, regardless of cabin class or fare level.
+          </div>
+          <div class="mm-best-caveat">Per Alaska's site: "lap infants are charged only the applicable international taxes." Applies to awards on 027 ticket stock only.</div>
+        </div>
+
+        <div class="mm-best-card rank2">
+          <div class="mm-best-rank">🥈 &nbsp;#2 Flat Fee</div>
+          <div class="mm-best-airline">Air Canada</div>
+          <div class="mm-best-program">Aeroplan</div>
+          <div class="mm-best-fee">$25 CAD / 2,500 pts — Flat</div>
+          <div class="mm-best-desc">
+            <strong>Best flat-fee program.</strong> Aeroplan charges a fixed $25 CAD or 2,500 points one-way — no matter which airline you fly, which cabin, or what the cash fare is. Booking business class to Tokyo? Still $25. Unbeatable predictability on premium redemptions.
+          </div>
+          <div class="mm-best-caveat">Flat fee applies to any Star Alliance partner booked through Aeroplan. No fuel surcharges added to infant ticket.</div>
+        </div>
+
+        <div class="mm-best-card rank3">
+          <div class="mm-best-rank">🥉 &nbsp;#3 Miles-Based</div>
+          <div class="mm-best-airline">British Airways</div>
+          <div class="mm-best-program">Avios (BAEC)</div>
+          <div class="mm-best-fee">10% of Adult Avios + 10% of Cash</div>
+          <div class="mm-best-desc">
+            <strong>Best miles-based option</strong> when cash fees are low. Infant pays 10% of the adult Avios — so on a 50,000-Avios business class seat, the infant costs 5,000 Avios plus 10% of the total cash amount on the booking. Shines on routes with modest fees; less competitive when BA's YQ surcharges are high.
+          </div>
+          <div class="mm-best-caveat">If the adult pays 0 Avios (e.g. companion voucher), infant also pays 0 Avios. Bookable online.</div>
+        </div>
+
+      </div>
+
+      <div class="mm-best-note">
+        <strong>Why this matters on premium cabins:</strong> A business class ticket from the US to Europe with a $5,000 cash fare means a $500 infant fee on cash-based programs (Delta, United, American, Air France). Book the same seat through Atmos Rewards and pay ~$20. Through Aeroplan, $25 CAD. The program you use matters far more than the airline you fly.
+      </div>
     </div>
   </div>
 
@@ -535,12 +579,12 @@
      booking:"Online / Phone",bassinet:"Yes",minAge:7,
      notes:"MileagePlus: cash-based even on awards. Fee capped ~$250 one-way.",type:"cash",
      warn:"United caps the infant fee at approximately $250 one-way — a meaningful saving on premium cabin tickets."},
-    {name:"Alaska Airlines",alliance:"oneworld",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,partnerNote:true,
-     awdTxt:"Mileage Plan partner awards: FULL adult cash fare for infant — no discount. Alaska own flights: 10% of cash fare. Avoid Mileage Plan for partner infant awards.",
+    {name:"Alaska Airlines",alliance:"oneworld",cashPct:10,ptsPct:0,cashAwdPct:0,srchg:false,partnerNote:true,
+     awdTxt:"Per Alaska's website: 'For long-haul international Atmos Rewards bookings, lap infants are charged only the applicable international taxes. At this rate, the infant will travel on your lap and won't have their own seat.' Applies to Alaska, Hawaiian, and partner-operated flights booked on Atmos (027 stock). Revenue fares: 10% of adult cash fare + taxes.",
      cashTxt:"International: 10% of the adult cash fare.",
-     booking:"Phone",bassinet:"Yes",minAge:7,
-     notes:"Partner awards via Mileage Plan charge infant the FULL adult cash fare. Book via partner's own program instead.",type:"cash",
-     warn:"Alaska Mileage Plan charges the FULL adult cash fare for infants on partner award flights. Use the partner airline's own program to save."},
+     booking:"Online / Phone",bassinet:"Yes",minAge:7,
+     notes:"UPDATED Sep 2025: Atmos award = applicable international taxes only — no 10% fee — on Alaska, Hawaiian, and partner flights booked on Atmos stock. Revenue fares still 10% cash. Now industry-best award policy.",type:"free",
+     warn:"Atmos taxes-only policy applies only when the ticket is issued on Atmos (027 stock). If the adult ticket was booked using a partner airline's own miles (e.g. British Airways Avios booking an Alaska flight), that partner's infant policy applies instead."},
     {name:"American Airlines",alliance:"oneworld",cashPct:10,ptsPct:0,cashAwdPct:10,srchg:false,
      awdTxt:"10% of adult CASH fare + taxes — applies even on AAdvantage mile awards. Not miles-based.",
      cashTxt:"International: 10% of the adult cash fare.",
@@ -1036,5 +1080,3 @@
 
 })(); // end IIFE — no global variables, no jQuery conflicts
 </script>
-</body>
-</html>
